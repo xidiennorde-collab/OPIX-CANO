@@ -1,0 +1,36 @@
+name: Render Arabic Reel
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render MP4 video
+        run: npm run build
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-reel-mp4
+          path: out/video.mp4
+          retention-days: 7
